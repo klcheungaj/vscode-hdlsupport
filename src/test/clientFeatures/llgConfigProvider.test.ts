@@ -160,6 +160,7 @@ describe('llg.toml VS Code providers', () => {
         expect(completionItems(wrongSectionItems).map((item) => item.label)).toEqual([
             'max_file_bytes',
             'max_total_input_bytes',
+            'max_semantic_nodes',
         ]);
     });
 

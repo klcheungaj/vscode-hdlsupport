@@ -20,6 +20,7 @@ exclude = ["**/generated/**", ".git/**", "target/**"]
 
 [compile]
 top = "top"                                      # elaboration top (optional)
+timescale = "1ns/1ps"                            # default for elements without `timescale
 include_dirs = ["include", "../vendor/include"]  # `include search only; not compiled
 defines = ["SYNTHESIS", "WIDTH=8"]               # NAME or NAME=VALUE
 
@@ -28,6 +29,11 @@ defines = ["SYNTHESIS", "WIDTH=8"]               # NAME or NAME=VALUE
 # Invalid entries are dropped with a warning; unknown names are errors.
 DEPTH = "1024"
 WIDTH = 8
+
+[analysis]
+max_file_bytes = 1048576         # bytes admitted for one input
+max_total_input_bytes = 8388608  # bytes admitted for one analysis
+max_semantic_nodes = 1000000     # size of a full analysis
 
 [lint]
 enabled = true  # false turns every rule off except those re-enabled below
@@ -65,6 +71,8 @@ enabled = true  # false turns every rule off except those re-enabled below
 # xz-logical-equality          `==` / `!=` against an X/Z literal
 # assignment-in-condition      assignment used as a condition
 # naming-style                 names not snake_case / UPPER_SNAKE_CASE
+# wide-index                   index wider than 32 bits
+# missing-timescale            element takes the default 1ns/1ps time scale
 
 [lint.rules.unused-signal]
 # enabled = false

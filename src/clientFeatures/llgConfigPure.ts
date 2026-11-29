@@ -19,6 +19,7 @@ export const LLG_CONFIG_SCHEMA: Readonly<Record<string, readonly LlgConfigField[
     ],
     compile: [
         { key: 'top', detail: 'Optional elaboration top module.', insertText: 'top = "${1:top}"' },
+        { key: 'timescale', detail: 'Default time scale (unit/precision) for elements without one.', insertText: 'timescale = "${1:1ns}/${2:1ps}"' },
         { key: 'include_dirs', detail: 'Additional include-search directories.', insertText: 'include_dirs = ["${1:include}"]', isPathArray: true },
         { key: 'defines', detail: 'Preprocessor NAME or NAME=VALUE definitions.', insertText: 'defines = ["${1:SYNTHESIS}"]' },
     ],
@@ -28,6 +29,7 @@ export const LLG_CONFIG_SCHEMA: Readonly<Record<string, readonly LlgConfigField[
     analysis: [
         { key: 'max_file_bytes', detail: 'Maximum UTF-8 bytes admitted for one input.', insertText: 'max_file_bytes = 1048576' },
         { key: 'max_total_input_bytes', detail: 'Maximum total bytes admitted for one analysis.', insertText: 'max_total_input_bytes = 8388608' },
+        { key: 'max_semantic_nodes', detail: 'Maximum semantic nodes in one full analysis.', insertText: 'max_semantic_nodes = 1000000' },
     ],
     lint: [
         { key: 'enabled', detail: 'Globally enable or disable built-in lint rules.', insertText: 'enabled = ${1|true,false|}', values: ['true', 'false'] },
@@ -64,6 +66,8 @@ export const LLG_LINT_RULES = [
     'empty-implicit-sensitivity',
     'assignment-in-condition',
     'casex-statement',
+    'wide-index',
+    'missing-timescale',
 ] as const;
 
 export const LLG_CONFIG_SECTIONS = [

@@ -67,6 +67,8 @@ async function replaceDocument(document: vscode.TextDocument, text: string): Pro
         text,
     );
     assert.strictEqual(await vscode.workspace.applyEdit(edit), true, 'failed to edit probe document');
+    // llg_ls analyses on save, not on change; the probe lives in a temp dir.
+    assert.strictEqual(await document.save(), true, 'failed to save probe document');
 }
 
 async function exerciseDiagnosticLifecycle(sourcePath: string): Promise<void> {
@@ -106,8 +108,6 @@ async function exerciseDiagnosticLifecycle(sourcePath: string): Promise<void> {
             : null;
     }, 60_000);
 
-    // End each state sequence like a user closing an unsaved-but-restored file.
-    await vscode.commands.executeCommand('workbench.action.files.revert');
     await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
 }
 
@@ -119,7 +119,7 @@ describe('real llg diagnostics through the VS Code extension host', () => {
         await vscode.commands.executeCommand('workbench.action.closeAllEditors');
     });
 
-    it('lints open source, reports an unsaved syntax error, and clears it after recovery', async () => {
+    it('lints open source, reports a saved syntax error, and clears it after recovery', async () => {
         // Arrange: this fixture deliberately has no llg.toml, exercising llg defaults.
         assert.ok(SOURCE_PATH !== '', 'HDLSUPPORT_REAL_LLG_SOURCE is required');
         assert.ok(EXPECTED_WORKSPACE_MODE === 'folder' || EXPECTED_WORKSPACE_MODE === 'single-file');

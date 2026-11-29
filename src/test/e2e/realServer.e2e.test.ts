@@ -163,6 +163,15 @@ describeIfBinary('llg language server end-to-end (staged binary)', () => {
     let startupDiagnostics: LspNotification[] = [];
     const preExistingShadowDirs = new Set<string>();
     let documentVersion = 1;
+    /** Replaces the top buffer and saves it: llg_ls analyses on save, not on change. */
+    function replaceTopAndSave(text: string): void {
+        documentVersion += 1;
+        client.notify('textDocument/didChange', {
+            textDocument: { uri: fixture.topUri, version: documentVersion },
+            contentChanges: [{ text }],
+        });
+        client.notify('textDocument/didSave', { textDocument: { uri: fixture.topUri } });
+    }
 
     beforeAll(async () => {
         for (const name of listTmpLlgShadowDirs()) {
@@ -408,11 +417,7 @@ describeIfBinary('llg language server end-to-end (staged binary)', () => {
         const brokenText = 'modul broken;\nendmodule\n';
 
         const cursor = client.notificationCount;
-        documentVersion += 1;
-        client.notify('textDocument/didChange', {
-            textDocument: { uri: fixture.topUri, version: documentVersion },
-            contentChanges: [{ text: brokenText }],
-        });
+        replaceTopAndSave(brokenText);
         const errorPublication = await client.waitForNotification(
             'textDocument/publishDiagnostics',
             (params) => uriOf(params) === fixture.topUri && hasSeverity(params, 1),
@@ -423,11 +428,7 @@ describeIfBinary('llg language server end-to-end (staged binary)', () => {
 
         // Only consider publications arriving after the error one.
         const afterError = errorPublication.index + 1;
-        documentVersion += 1;
-        client.notify('textDocument/didChange', {
-            textDocument: { uri: fixture.topUri, version: documentVersion },
-            contentChanges: [{ text: TOP_SV_TEXT }],
-        });
+        replaceTopAndSave(TOP_SV_TEXT);
         const recovered = await client.waitForNotification(
             'textDocument/publishDiagnostics',
             (params) => uriOf(params) === fixture.topUri && freeOfSeverity(params, 1),
@@ -440,11 +441,7 @@ describeIfBinary('llg language server end-to-end (staged binary)', () => {
 
     it('publishes all five expanded careless-mistake lint rules and clears them after recovery', async () => {
         const cursor = client.notificationCount;
-        documentVersion += 1;
-        client.notify('textDocument/didChange', {
-            textDocument: { uri: fixture.topUri, version: documentVersion },
-            contentChanges: [{ text: EXPANDED_LINT_TEXT }],
-        });
+        replaceTopAndSave(EXPANDED_LINT_TEXT);
         const publication = await client.waitForNotification(
             'textDocument/publishDiagnostics',
             (params) => {
@@ -463,11 +460,7 @@ describeIfBinary('llg language server end-to-end (staged binary)', () => {
             expect(diagnostic?.severity).toBe(2);
         }
 
-        documentVersion += 1;
-        client.notify('textDocument/didChange', {
-            textDocument: { uri: fixture.topUri, version: documentVersion },
-            contentChanges: [{ text: TOP_SV_TEXT }],
-        });
+        replaceTopAndSave(TOP_SV_TEXT);
         const recovered = await client.waitForNotification(
             'textDocument/publishDiagnostics',
             (params) => uriOf(params) === fixture.topUri

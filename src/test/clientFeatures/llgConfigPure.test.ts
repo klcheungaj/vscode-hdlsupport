@@ -45,6 +45,8 @@ describe('llg.toml editing metadata', () => {
             'empty-implicit-sensitivity',
             'assignment-in-condition',
             'casex-statement',
+            'wide-index',
+            'missing-timescale',
         ]);
         expect(LLG_CONFIG_SECTIONS.filter((section) => section.startsWith('lint.rules.')))
             .toEqual(LLG_LINT_RULES.map((rule) => `lint.rules.${rule}`));

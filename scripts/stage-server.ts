@@ -12,27 +12,27 @@ import { main, type ServerRelease } from './serverRelease';
 export const LLG_RELEASE: ServerRelease = {
   label: 'stage-server',
   repo: 'klcheungaj/lapligence',
-  tag: 'v0.4.0',
+  tag: 'v0.5.0',
   assets: {
     'linux-x64': {
-      asset: 'lapligence-0.4.0-linux-x86_64.tar.gz',
-      sha256: 'ed43872ad58789a8115aeeac8481c22ab76b10d83590ef1f4bbcc11c95e5d4ee',
+      asset: 'lapligence-0.5.0-linux-x86_64.tar.gz',
+      sha256: 'aded73c930a24ba53b5e21fd79d76a7cb4fd44da3e578ae70cfd779d57c3ddf5',
     },
     'linux-arm64': {
-      asset: 'lapligence-0.4.0-linux-arm64.tar.gz',
-      sha256: '289e4df111e18800c87db6bf4b373f5aa80b3bd62f60f00a9825c38b41d69fa6',
+      asset: 'lapligence-0.5.0-linux-arm64.tar.gz',
+      sha256: '92170c87cc6663c3db842ad9530af469dbe1517cd1467e0878f0e7adecc44d2f',
     },
     'darwin-arm64': {
-      asset: 'lapligence-0.4.0-macos-arm64.tar.gz',
-      sha256: 'a83886787570875cb3b7e808e08e074551962b9a89054d6403e9b3556333690f',
+      asset: 'lapligence-0.5.0-macos-arm64.tar.gz',
+      sha256: 'aa9a22daafed01ca534d3e28163235e3363272680157a5ec6e8c85cf22bb86e7',
     },
     'win32-x64': {
-      asset: 'lapligence-0.4.0-windows-x86_64.zip',
-      sha256: 'd0f1dd5a9b49d56b92168b717abc10330e0580cc8369c6457fd6162293cadcd9',
+      asset: 'lapligence-0.5.0-windows-x86_64.zip',
+      sha256: '1addf963f700b2bdee475828b81039a7aa0604b297e3bc00f2a3659ac693535f',
     },
     'win32-arm64': {
-      asset: 'lapligence-0.4.0-windows-arm64.zip',
-      sha256: '733c3fa462564f84b01b9602a4a7b719bda6f48047477632e91fd746eea6444d',
+      asset: 'lapligence-0.5.0-windows-arm64.zip',
+      sha256: 'd65dd37570505cc88b4865eb8b2f6e71fdcda607e5396c8e04aa5ad510611d1f',
     },
   },
   binary: 'llg_ls',
